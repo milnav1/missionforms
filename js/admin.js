@@ -29,6 +29,13 @@ import { getUser, login, logout, oauthLogin, handleAuthCallback, updateUser } fr
     return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
   }
 
+  // DOB is a plain YYYY-MM-DD date; format without timezone shifting.
+  function fmtDob(ymd) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(ymd || "");
+    if (!m) return ymd || "";
+    return new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+  }
+
   var STATUS_LABEL = { new: "New", review: "In review", approved: "Approved", posted: "Posted" };
   var STATUS_BADGE = { new: "badge-new", review: "badge-review", approved: "badge-approved", posted: "badge-posted" };
 
@@ -360,6 +367,10 @@ import { getUser, login, logout, oauthLogin, handleAuthCallback, updateUser } fr
       var sigCell = r.signature_key
         ? '<button class="icon-btn" data-view-media="' + esc(r.signature_key) + '">View</button>'
         : '&mdash;';
+      var guardianCell = r.is_minor
+        ? esc(r.guardian_name) + (r.guardian_relationship ? '<br><span class="hint" style="margin:0;">' + esc(r.guardian_relationship) + '</span>' : '') +
+          (r.guardian_signature_key ? '<br><button class="icon-btn" data-view-media="' + esc(r.guardian_signature_key) + '">View signature</button>' : '')
+        : '&mdash;';
 
       return (
         '<tr>' +
@@ -368,8 +379,11 @@ import { getUser, login, logout, oauthLogin, handleAuthCallback, updateUser } fr
             '<div class="person-handle">' + esc(r.email) + (r.handle ? ' &middot; ' + esc(r.handle) : '') + '</div>' +
           '</div></div></td>' +
           '<td>' + esc(r.context) + '</td>' +
+          '<td>' + (r.date_of_birth ? esc(fmtDob(r.date_of_birth)) : '&mdash;') +
+            (r.is_minor ? ' <span class="badge badge-review">Minor</span>' : '') + '</td>' +
           '<td>' + esc(fmtDate(r.created_at)) + '</td>' +
           '<td>' + sigCell + '</td>' +
+          '<td>' + guardianCell + '</td>' +
           '<td>' + statusBadge + '</td>' +
           '<td>' + (esc(r.notes) || '&mdash;') + '</td>' +
           '<td><div class="row-actions">' +
@@ -378,7 +392,7 @@ import { getUser, login, logout, oauthLogin, handleAuthCallback, updateUser } fr
           '</div></td>' +
         '</tr>'
       );
-    }).join("") || '<tr><td colspan="7" style="text-align:center; color:#948d9e; padding:24px;">No releases yet.</td></tr>';
+    }).join("") || '<tr><td colspan="9" style="text-align:center; color:#948d9e; padding:24px;">No releases yet.</td></tr>';
   }
 
   function renderAll() {
