@@ -43,10 +43,12 @@ export default async (req) => {
       filename = "mission1o2-submissions.csv";
     } else {
       rows = await db.sql`
-        SELECT id, full_name, email, phone, handle, context, status, notes, created_at
+        SELECT id, full_name, email, phone, handle, context,
+               to_char(date_of_birth, 'YYYY-MM-DD') AS date_of_birth, is_minor,
+               guardian_name, guardian_relationship, status, notes, created_at
         FROM releases ORDER BY created_at DESC
       `;
-      columns = ["id", "full_name", "email", "phone", "handle", "context", "status", "notes", "created_at"];
+      columns = ["id", "full_name", "email", "phone", "handle", "context", "date_of_birth", "is_minor", "guardian_name", "guardian_relationship", "status", "notes", "created_at"];
       filename = "mission1o2-releases.csv";
     }
 

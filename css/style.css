@@ -215,6 +215,7 @@ label {
 input[type="text"],
 input[type="email"],
 input[type="tel"],
+input[type="date"],
 input[type="url"],
 select,
 textarea {
@@ -750,3 +751,15 @@ tr:hover td { background: #faf9fd; }
   margin-top: 6px;
 }
 .modal-actions .btn { flex: 1; }
+
+/* ---------- Parent / guardian block (release.html) ---------- */
+.guardian-block {
+  margin-top: 24px;
+  padding: 20px 22px;
+  border: 1.5px solid #d9d5e6;
+  border-left: 4px solid var(--violet);
+  border-radius: 10px;
+  background: #faf9fd;
+}
+.guardian-block h3 { margin-top: 0; }
+.guardian-block .signature-wrap { background: var(--white); }

@@ -19,9 +19,9 @@
 
 <header class="site-header">
   <div class="container-wide">
-    <a href="index.html"><img src="assets/logos/logo-white.png" alt="Mission 1o2" class="brand-logo"></a>
+    <a href="release.html"><img src="assets/logos/logo-white.png" alt="Mission 1o2" class="brand-logo"></a>
     <nav class="site-nav">
-      <a href="index.html" class="nav-link">Share a Story</a>
+      <!-- "Share a Story" tab hidden for now: <a href="index.html" class="nav-link">Share a Story</a> -->
       <a href="release.html" class="nav-link active">Sign a Release</a>
       <a href="admin.html" class="nav-link nav-admin">Admin</a>
     </nav>
@@ -76,6 +76,15 @@
           </div>
         </div>
 
+        <div class="field-row">
+          <div>
+            <label for="rDob">Date of birth <span class="required-mark">*</span></label>
+            <input type="date" id="rDob" name="dateOfBirth" required autocomplete="bday">
+          </div>
+          <div></div>
+        </div>
+        <p class="hint" id="minorNotice" hidden>Because you're under 18, a parent or legal guardian also needs to sign this release below.</p>
+
         <label for="rContext">What's this for?</label>
         <input type="text" id="rContext" name="context" placeholder="e.g. Instagram Reel shoot, July pop-up event">
       </div>
@@ -115,6 +124,40 @@
           <div class="signature-row">
             <span class="signature-hint">Draw your signature above using your mouse or finger.</span>
             <button type="button" class="btn-small" id="clearSignature">Clear</button>
+          </div>
+        </div>
+
+        <div class="guardian-block" id="guardianSection" hidden>
+          <h3>Parent or legal guardian</h3>
+          <p class="hint">The signer is under 18. A parent or legal guardian must also agree to this release and sign below.</p>
+
+          <div class="field-row">
+            <div>
+              <label for="gName">Parent/guardian full legal name <span class="required-mark">*</span></label>
+              <input type="text" id="gName" name="guardianName" autocomplete="off" disabled>
+            </div>
+            <div>
+              <label for="gRelationship">Relationship to signer <span class="required-mark">*</span></label>
+              <select id="gRelationship" name="guardianRelationship" disabled>
+                <option value="">Select…</option>
+                <option value="Parent">Parent</option>
+                <option value="Legal guardian">Legal guardian</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="checkbox-row" style="margin-bottom:20px;">
+            <input type="checkbox" id="gAgree" name="guardianAgree" value="yes" disabled>
+            <label for="gAgree">I am the parent or legal guardian of the signer named above. I have read the Mission 1o2 Media Release and agree to it on their behalf. <span class="required-mark">*</span></label>
+          </div>
+
+          <label for="guardianCanvas">Parent/guardian signature <span class="required-mark">*</span></label>
+          <div class="signature-wrap">
+            <canvas id="guardianCanvas"></canvas>
+            <div class="signature-row">
+              <span class="signature-hint">Parent or guardian: draw your signature above.</span>
+              <button type="button" class="btn-small" id="clearGuardianSignature">Clear</button>
+            </div>
           </div>
         </div>
 

@@ -17,3 +17,17 @@
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# The "Share a Story" form is hidden for now — the home page serves the
+# media release form instead. Remove these two rules to bring it back.
+[[redirects]]
+  from = "/"
+  to = "/release.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/index.html"
+  to = "/release.html"
+  status = 200
+  force = true

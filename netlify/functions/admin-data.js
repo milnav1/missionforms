@@ -13,7 +13,10 @@ export default async (req) => {
   try {
     const db = getDatabase();
     const submissions = await db.sql`SELECT * FROM submissions ORDER BY created_at DESC`;
-    const releases = await db.sql`SELECT * FROM releases ORDER BY created_at DESC`;
+    const releases = await db.sql`
+      SELECT *, to_char(date_of_birth, 'YYYY-MM-DD') AS date_of_birth
+      FROM releases ORDER BY created_at DESC
+    `;
 
     return new Response(JSON.stringify({ submissions, releases }), {
       status: 200,
